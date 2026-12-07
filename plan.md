@@ -166,10 +166,7 @@ part of it so that changed content under the same name becomes a new entry.
 
 #### Failure behavior
 
-| Interruption point | Resulting state | Recovery |
-|---|---|---|
-| Before step 5 | Stray temp file | Removed by sweep on next run |
-| Between steps 5 and 7 | Blob without catalog entry (orphan) | Re-running ingest completes it |
+No idea
 
 ### 8. Delete
 - Remove the catalog documents first, then remove the blob `<checksum>` only if no remaining document references that checksum (several documents can share one blob).
