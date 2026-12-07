@@ -188,6 +188,7 @@ No idea
 - Users do not declare types. Types are taken from the JSON in the `.goedl` file: `2001` is a number, `"2001"` is a string.
 - The index is created once per project with an explicit mapping: `filename` and `checksum` as keyword, `last_modified` as date, strings in `metadata` as keyword (exact match), numbers and booleans as they are.
 - Dates in `metadata` are written as ISO strings (`"2026-11-24"`). They are treated as keyword, which still compares correctly with `>` and `<`.
+- Generally, if a string is added we will use metadata as text will split that string and make the usage of =, <, >, etc. for comparison impossible which we need for our query language.
 - Type conflicts (e.g. `published` is a number in one file and `"unknown"` in another) do not fail the ingest. The value is stored but not searchable, and a warning is printed.
 - A schema file for declaring types per project is not part of the first version and i do not think it would be a reasonable ask.
 
