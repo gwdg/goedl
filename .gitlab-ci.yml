@@ -1,0 +1,22 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+default:
+  image: python:3.12
+  before_script:
+    - pip install -e ".[dev]"
+
+ruff:
+  script:
+    - ruff check .
+    - ruff format --check .
+
+mypy:
+  script:
+    - mypy
+
+pytest:
+  script:
+    - pytest
