@@ -9,13 +9,6 @@ Göttinger Data Lake v2
 - Git
 - Python 3.11 or newer
 
-Clone the repository:
-
-```bash
-git clone YOUR_REPOSITORY_URL
-cd goedl
-```
-
 Build and install GOEDL with its development dependencies:
 
 ```bash
@@ -63,13 +56,6 @@ The current CLI implementation uses mock data for demonstration and development.
 
 **Requirements:**
 - Nix with Flakes support
-
-Clone the repository:
-
-```bash
-git clone YOUR_REPOSITORY_URL
-cd goedl
-```
 
 Build GOEDL:
 
