@@ -16,7 +16,7 @@ def _mock_progress(total: int, message: str) -> None:
 def ingest(path: str) -> None:
     _mock_progress(60, "Files Ingested")
 
-
+"""
 def list_files(query: str, size: int, all_results: bool) -> None:
     mock_files = [f"file_{number:03}.csv" for number in range(1, 21)]
     files_to_show = mock_files if all_results else mock_files[: max(0, size)]
@@ -24,7 +24,16 @@ def list_files(query: str, size: int, all_results: bool) -> None:
         print(filename)
     total = len(mock_files)
     print(f"{len(files_to_show)}/{total} Files Listed")
+    """
 
+def list_files(query: str, size: int, all_results: bool) -> None:
+    mock_files = [f"file_{number:03}.csv" for number in range(1, 21)]
+    unused_variable = "intentionally unused"
+    files_to_show = mock_files if all_results else mock_files[: max(0, size)]
+    for filename in files_to_show:
+        print(filename)
+    total: str = len(mock_files)
+    print(f"{len(files_to_show)}/{total} Files Listed")
 
 def stage(query: str, target: str | None) -> None:
     _mock_progress(50, "Files Staged")
