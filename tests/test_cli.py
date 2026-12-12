@@ -7,8 +7,7 @@ from goedl.config import load_config
 
 
 def test_no_command_returns_1() -> None:
-    assert False
-    #assert main([]) == 1
+    assert main([]) == 1
 
 
 def test_load_config(tmp_path: Path) -> None:
