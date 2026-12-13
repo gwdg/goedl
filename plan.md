@@ -65,7 +65,7 @@ threads = 4
 ```
 
 ### 5. Commands
-- `goedl ingest <path>`
+- `goedl ingest [<path>]`
 - `goedl list '<query>' [--size <n>] [--all]`
 - `goedl stage '<query>' [--target <path>]`
 - `goedl delete '<query> [--yes]'`
