@@ -1,39 +1,33 @@
-# goedl
+# GOEDL
+
 Göttinger Data Lake v2
 
 ## Development
 
-### Python installation (recommended)
+### Python development (recommended)
 
 **Requirements:**
 - Git
-- Python 3.11 or newer
+- [uv](https://docs.astral.sh/uv/)
 
-Build and install GOEDL with its development dependencies:
+Set up the development environment:
 
 ```bash
-./scripts/build-python.sh
+uv sync --locked
 ```
 
-This creates a virtual environment in `.venv` and installs GOEDL in editable mode.
+This creates a virtual environment in `.venv/`, installs GOEDL in editable mode, and installs the development dependencies.
 
 Run GOEDL:
 
 ```bash
-./.venv/bin/goedl --help
-```
-
-Alternatively, activate the virtual environment:
-
-```bash
-source .venv/bin/activate
-goedl --help
+uv run goedl --help
 ```
 
 ### Run CI checks
 
 ```bash
-./scripts/ci-python.sh
+./scripts/ci.sh
 ```
 
 This runs:
@@ -52,37 +46,12 @@ The current CLI implementation uses mock data for demonstration and development.
 
 ---
 
-## Nix installation (alternative)
+## Building Python distributions (optional)
 
-**Requirements:**
-- Nix with Flakes support
-
-Build GOEDL:
+Build a wheel and source distribution:
 
 ```bash
-./scripts/build-nix.sh
+uv build
 ```
 
-Run the executable:
-
-```bash
-./result/bin/goedl --help
-```
-
-### Run CI checks
-
-```bash
-./scripts/ci-nix.sh
-```
-
-### Enter the development environment
-
-```bash
-nix --extra-experimental-features 'nix-command flakes' develop
-```
-
-### Run mock CLI examples
-
-```bash
-./scripts/mock-cli.sh
-```
+The resulting packages are placed in `dist/`.

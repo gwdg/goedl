@@ -9,7 +9,7 @@ description = "GOEDL data catalog"
 requires-python = ">=3.11"
 dependencies = []
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = ["pytest", "mypy", "ruff"]
 
 [project.scripts]
