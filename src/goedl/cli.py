@@ -2,7 +2,7 @@ import argparse
 import sys
 from collections.abc import Sequence
 
-from goedl import commands
+from goedl import commands, ingest
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -12,8 +12,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     subparsers = parser.add_subparsers(dest="command")
     parser_ingest = subparsers.add_parser("ingest", help="Ingest a path into the data lake")
-    parser_ingest.add_argument("-p", "--path", type=str, help="Path to ingest")
-    parser_ingest.set_defaults(func=lambda args: commands.ingest(args.path))
+    parser_ingest.add_argument("-p", "--path", type=str, default=".", help="Path to ingest")
+    parser_ingest.set_defaults(func=lambda args: ingest.ingest_files(args.path))
     parser_list = subparsers.add_parser("list", help="List files matching a query")
     parser_list.add_argument("query", type=str, help="Query in the GOEDL query language")
     parser_list.add_argument(

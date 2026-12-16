@@ -55,3 +55,23 @@ uv build
 ```
 
 The resulting packages are placed in `dist/`.
+
+## Running OpenSearch locally
+
+Requirements: Docker with the Compose plugin, and permission to talk to the Docker daemon.
+
+```bash
+./docker/start_opensearch.sh
+```
+
+OpenSearch is then available at http://localhost:9200
+
+### Docker permissions (Linux)
+
+If you get `permission denied while trying to connect to the docker API`, your user is not in the `docker` group.
+
+```bash
+sudo usermod -aG docker "$USER"
+```
+
+Then log out and back in (a new terminal is not enough), or run `newgrp docker` for the current shell.
