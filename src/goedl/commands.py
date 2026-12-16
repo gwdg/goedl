@@ -13,7 +13,7 @@ def _mock_progress(total: int, message: str) -> None:
         print_progress(current, total, message)
 
 
-#def ingest(path: str) -> None:
+# def ingest(path: str) -> None:
 #    _mock_progress(60, "Files Ingested")
 
 

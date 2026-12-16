@@ -1,24 +1,23 @@
-from pathlib import Path
-from datetime import datetime
-import shutil
 import hashlib
 import json
+import shutil
+from datetime import datetime
+from pathlib import Path
 
-from goedl import common
+from goedl import common, opensearch
 
-def calculate_sha256(file_path):
+
+def calculate_sha256(file_path: Path) -> str:
     sha256 = hashlib.sha256()
     with open(file_path, "rb") as file_path_opened:
         for chunk in iter(lambda: file_path_opened.read(8192), b""):
             sha256.update(chunk)
     return sha256.hexdigest()
 
-def ingest_files(folder_path_string):
+
+def ingest_files(folder_path_string: str) -> None:
     folder_path = Path(folder_path_string)
-    files_goedl = [
-        file for file in folder_path.rglob("*.goedl")
-        if file.is_file()
-    ]
+    files_goedl = [file for file in folder_path.rglob("*.goedl") if file.is_file()]
     files_not_exist = []
     for file_goedl in files_goedl:
         target_file = file_goedl.with_suffix("")
@@ -45,10 +44,12 @@ def ingest_files(folder_path_string):
         document = {
             "filename": target_file.name,
             "checksum": checksum,
-            "last_modified": datetime.fromtimestamp(target_file.stat().st_mtime).strftime("%Y-%m-%d"),
+            "last_modified": datetime.fromtimestamp(target_file.stat().st_mtime).strftime(
+                "%Y-%m-%d"
+            ),
             "metadata": metadata,
         }
-        # ingestion logic
-        print(document)
+        opensearch_id = checksum + target_file.name
+        opensearch.ingest_opensearch(document, opensearch_id)
         common.print_progress(current_index, total_files, "Files Ingested")
         current_index += 1
