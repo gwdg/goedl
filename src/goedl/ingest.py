@@ -4,7 +4,7 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 
-from goedl import common, opensearch
+from goedl import common, opensearch, config
 
 
 def calculate_sha256(file_path: Path) -> str:
@@ -36,8 +36,7 @@ def ingest_files(folder_path_string: str) -> None:
     for file_goedl in files_goedl:
         target_file = file_goedl.with_suffix("")
         checksum = calculate_sha256(target_file)
-        config_path = "/tmp/goedl/"
-        destination_file = f"{config_path}{checksum}"
+        destination_file = config.config.data_lake / checksum
         shutil.copy2(target_file, destination_file)
         with file_goedl.open("r", encoding="utf-8") as file_goedl_opened:
             metadata = json.load(file_goedl_opened)

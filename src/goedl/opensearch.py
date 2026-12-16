@@ -2,7 +2,14 @@ from typing import Any, cast
 
 from opensearchpy import OpenSearch
 
-client = OpenSearch(hosts=[{"host": "localhost", "port": 9200}], use_ssl=False)
+from goedl import config
+
+client = OpenSearch(
+    hosts=[config.config.opensearch_url],
+    #headers={
+    #    "Authorization": f"ApiKey {config.config.api_key}"
+    #},
+)
 
 
 def ingest_opensearch(json_object: dict[str, Any], doc_id: str) -> str:
