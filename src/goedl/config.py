@@ -33,9 +33,7 @@ def load_config(path: Path | None = None) -> Config:
             opensearch_url=raw["opensearch"]["url"],
         )
     except KeyError as e:
-        raise RuntimeError(
-            f"Missing key in {path}: {e.args[0]}"
-        ) from None
+        raise RuntimeError(f"Missing key in {path}: {e.args[0]}") from None
 
 
 config = load_config()

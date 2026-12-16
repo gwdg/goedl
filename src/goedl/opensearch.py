@@ -6,9 +6,9 @@ from goedl import config
 
 client = OpenSearch(
     hosts=[config.config.opensearch_url],
-    #headers={
+    # headers={
     #    "Authorization": f"ApiKey {config.config.api_key}"
-    #},
+    # },
 )
 
 

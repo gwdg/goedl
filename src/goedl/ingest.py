@@ -4,7 +4,7 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 
-from goedl import common, opensearch, config
+from goedl import common, config, opensearch
 
 
 def calculate_sha256(file_path: Path) -> str:
