@@ -3,6 +3,7 @@ import json
 import shutil
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 from goedl import common, config, opensearch
 
@@ -12,33 +13,46 @@ def calculate_sha256(path: Path) -> str:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def ingest_files(folder_path: Path) -> None:
-    files_goedl = [file for file in folder_path.rglob("*.goedl") if file.is_file()]
-    files_not_exist = []
-    for f in files_goedl:
-        target_file = f.with_suffix("")
-        if not target_file.exists():
-            files_not_exist.append(f)
-            files_goedl.remove(f)
-    if files_not_exist:
-        print("WARNING: The following goedl files had no target files and were not ingested:")
-        for file in files_not_exist[:10]:
-            print(file)
-        if len(files_not_exist) > 10:
-            print("...and more")
-    total_files = len(files_goedl)
-    config.config.data_lake.mkdir(parents=True, exist_ok=True)
-    for i, file_goedl in enumerate(files_goedl, start=1):
-        target_file = file_goedl.with_suffix("")
-        checksum = calculate_sha256(target_file)
-        destination_file = config.config.data_lake / checksum
-        try:
-            with file_goedl.open("r", encoding="utf-8") as file_goedl_opened:
-                metadata = json.load(file_goedl_opened)
-        except json.JSONDecodeError:
-            print(f"Invalid JSON in {file_goedl}, skipping file.")
+def collect_valid_files(folder_path: Path) -> list[tuple[Path, dict[str, Any]]]:
+    valid: list[tuple[Path, dict[str, Any]]] = []
+    missing_target: list[Path] = []
+    invalid_metadata: list[Path] = []
+    for file_goedl in folder_path.rglob("*.goedl"):
+        if not file_goedl.is_file():
             continue
-        shutil.copy2(target_file, destination_file)
+        target_file = file_goedl.with_suffix("")
+        if not target_file.is_file():
+            missing_target.append(file_goedl)
+            continue
+        try:
+            with file_goedl.open("r", encoding="utf-8") as f:
+                metadata = json.load(f)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            invalid_metadata.append(file_goedl)
+            continue
+        valid.append((target_file, metadata))
+    _report("Metadata files without a target file (nothing to ingest)", missing_target)
+    _report("Metadata files with invalid JSON (target files not ingested)", invalid_metadata)
+    return valid
+
+
+def _report(reason: str, files: list[Path]) -> None:
+    if not files:
+        return
+    print(f"WARNING: {reason}: {len(files)}")
+    for file in files[:10]:
+        print(file)
+    if len(files) > 10:
+        print("...and more")
+
+
+def ingest_files(folder_path: Path) -> None:
+    files = collect_valid_files(folder_path)
+    total_files = len(files)
+    config.config.data_lake.mkdir(parents=True, exist_ok=True)
+    for i, (target_file, metadata) in enumerate(files, start=1):
+        checksum = calculate_sha256(target_file)
+        shutil.copy2(target_file, config.config.data_lake / checksum)
         document = {
             "filename": target_file.name,
             "checksum": checksum,
@@ -47,6 +61,5 @@ def ingest_files(folder_path: Path) -> None:
             ),
             "metadata": metadata,
         }
-        opensearch_id = checksum + target_file.name
-        opensearch.ingest_opensearch(document, opensearch_id)
+        opensearch.ingest_opensearch(document, checksum + target_file.name)
         common.print_progress(i, total_files, "Files Ingested")
