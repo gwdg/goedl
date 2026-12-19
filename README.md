@@ -4,7 +4,7 @@ Göttinger Data Lake v2
 
 ## Development
 
-### Python development (recommended)
+### Python development
 
 **Requirements:**
 - Git
@@ -38,21 +38,13 @@ This setting applies to the current shell session.
 
 If you have [direnv](https://direnv.net/) installed and configured for your shell, you can have the environment variable loaded automatically when entering the repository.
 
-Create a `.envrc` file in the repository root:
-
-```bash
-export GOEDL_CONFIG="$PWD/config.toml"
-```
-
-Then allow it:
-
 ```bash
 direnv allow
 ```
 
 direnv will now automatically set `GOEDL_CONFIG` when you enter the repository.
 
-Run GOEDL:
+### Run GOEDL:
 
 ```bash
 uv run goedl --help
