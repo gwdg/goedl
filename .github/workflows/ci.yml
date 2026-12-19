@@ -7,16 +7,20 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      GOEDL_CONFIG: ${{ github.workspace }}/config.toml
     steps:
       - uses: actions/checkout@v4
+      - name: Set up configuration
+        run: cp config.example.toml config.toml
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
       - name: Install dependencies
         run: uv sync --locked --group dev
       - name: Ruff
-        run: uv run ruff check .
+        run: uv run --locked ruff check .
       - name: Mypy
-        run: uv run mypy
+        run: uv run --locked mypy
       - name: Pytest
-        run: uv run pytest
+        run: uv run --locked pytest
