@@ -1,7 +1,3 @@
-# from pathlib import Path
-
-# import pytest
-
 from goedl.cli import main
 
 

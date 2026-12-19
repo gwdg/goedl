@@ -14,8 +14,8 @@ class Config:
 def config_path() -> Path:
     override = os.environ.get("GOEDL_CONFIG")
     if override:
-        return Path(override)
-    return Path(__file__).resolve().parents[2] / "config.toml"
+        return Path(override).expanduser()
+    return Path.home() / ".config" / "goedl" / "config.toml"
 
 
 def load_config(path: Path | None = None) -> Config:

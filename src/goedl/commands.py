@@ -1,20 +1,12 @@
 import time
 
-
-def print_progress(current: int, total: int, message: str) -> None:
-    print(f"\r[{current}/{total}] {message}", end="", flush=True)
-    if current == total:
-        print()
+from goedl import common
 
 
 def _mock_progress(total: int, message: str) -> None:
     for current in range(1, total + 1):
         time.sleep(0.1)
-        print_progress(current, total, message)
-
-
-# def ingest(path: str) -> None:
-#    _mock_progress(60, "Files Ingested")
+        common.print_progress(current, total, message)
 
 
 def list_files(query: str, size: int, all_results: bool) -> None:

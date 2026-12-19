@@ -18,6 +18,40 @@ uv sync --locked
 
 This creates a virtual environment in `.venv/`, installs GOEDL in editable mode, and installs the development dependencies.
 
+#### Configuration
+
+Create your local configuration file from the example:
+
+```bash
+cp config.example.toml config.toml
+```
+
+GOEDL uses the `GOEDL_CONFIG` environment variable to locate the configuration file. Set it to the repository's `config.toml`:
+
+```bash
+export GOEDL_CONFIG="$PWD/config.toml"
+```
+
+This setting applies to the current shell session.
+
+**Optional: Automatic configuration with direnv**
+
+If you have [direnv](https://direnv.net/) installed and configured for your shell, you can have the environment variable loaded automatically when entering the repository.
+
+Create a `.envrc` file in the repository root:
+
+```bash
+export GOEDL_CONFIG="$PWD/config.toml"
+```
+
+Then allow it:
+
+```bash
+direnv allow
+```
+
+direnv will now automatically set `GOEDL_CONFIG` when you enter the repository.
+
 Run GOEDL:
 
 ```bash
