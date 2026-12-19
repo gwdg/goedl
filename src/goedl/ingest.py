@@ -21,7 +21,7 @@ def ingest_files(folder_path: Path) -> None:
             files_not_exist.append(f)
             files_goedl.remove(f)
     if files_not_exist:
-        print("WARNING: The following goedl files had no target files and were deleted:")
+        print("WARNING: The following goedl files had no target files and were not ingested:")
         for file in files_not_exist[:10]:
             print(file)
         if len(files_not_exist) > 10:
