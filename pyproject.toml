@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest", "mypy", "ruff"]
+dev = ["pytest", "mypy", "ruff==0.17.4"]
 
 [project.scripts]
 goedl = "goedl.cli:main"
@@ -22,6 +22,7 @@ where = ["src"]
 
 [tool.ruff]
 line-length = 100
+required-version = "==0.17.4"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
