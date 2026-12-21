@@ -56,9 +56,7 @@ def ingest_files(folder_path: Path) -> None:
         document = {
             "filename": target_file.name,
             "checksum": checksum,
-            "last_modified": datetime.fromtimestamp(target_file.stat().st_mtime).strftime(
-                "%Y-%m-%d"
-            ),
+            "last_modified": datetime.fromtimestamp(target_file.stat().st_mtime).strftime("%Y-%m-%d"),
             "metadata": metadata,
         }
         opensearch.ingest_opensearch(document, checksum + target_file.name)
