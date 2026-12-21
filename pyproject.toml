@@ -7,10 +7,12 @@ name = "goedl"
 version = "0.1.0"
 description = "GOEDL data catalog"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "opensearch-py>=3.2.0",
+]
 
 [dependency-groups]
-dev = ["pytest", "mypy", "ruff"]
+dev = ["pytest", "mypy", "ruff==0.17.4"]
 
 [project.scripts]
 goedl = "goedl.cli:main"
@@ -20,6 +22,7 @@ where = ["src"]
 
 [tool.ruff]
 line-length = 100
+required-version = "==0.17.4"
 src = ["src", "tests"]
 
 [tool.ruff.lint]

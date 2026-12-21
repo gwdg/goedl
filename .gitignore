@@ -57,3 +57,6 @@ result-*/
 # Operating systems
 .DS_Store
 Thumbs.db
+
+# Config
+config.toml
