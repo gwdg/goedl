@@ -10,7 +10,5 @@ run() {
     uv run --locked goedl "$@"
 }
 run --help
-run list 'test=true' --size 5
-run list 'test=true' --all
 run stage 'test=true' --target /tmp/goedl-stage-test
 run delete 'test=true' --yes

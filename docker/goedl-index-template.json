@@ -1,0 +1,35 @@
+{
+  "index_patterns": ["goedl*"],
+  "priority": 100,
+  "template": {
+    "settings": {
+      "index.mapping.ignore_malformed": true
+    },
+    "mappings": {
+      "date_detection": false,
+      "dynamic_templates": [
+        {
+          "metadata_strings": {
+            "path_match": "metadata.*",
+            "match_mapping_type": "string",
+            "mapping": {
+              "type": "keyword",
+              "ignore_above": 8191
+            }
+          }
+        }
+      ],
+      "properties": {
+        "filename": {
+          "type": "keyword"
+        },
+        "checksum": {
+          "type": "keyword"
+        },
+        "last_modified": {
+          "type": "date"
+        }
+      }
+    }
+  }
+}

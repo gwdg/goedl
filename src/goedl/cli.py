@@ -3,7 +3,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from goedl import commands, ingest
+from goedl import commands, ingest, list_files
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -17,9 +17,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser_ingest.set_defaults(func=lambda args: ingest.ingest_files(args.path))
     parser_list = subparsers.add_parser("list", help="List files matching a query")
     parser_list.add_argument("query", type=str, help="Query in the GOEDL query language")
-    parser_list.add_argument("-s", "--size", type=int, default=100, help="Maximum number of results to return")
-    parser_list.add_argument("-a", "--all", action="store_true", help="Return all results")
-    parser_list.set_defaults(func=lambda args: commands.list_files(args.query, args.size, args.all))
+    parser_list.add_argument(
+        "-s", "--size", type=int, default=100, help="Maximum number of results to return"
+    )
+    parser_list.set_defaults(func=lambda args: list_files.list_files(args.query, args.size))
     parser_stage = subparsers.add_parser("stage", help="Stage files matching a query")
     parser_stage.add_argument("query", type=str, help="Query in the GOEDL query language")
     parser_stage.add_argument("-t", "--target", type=str, default=".", help="Path to stage the files into")
