@@ -62,15 +62,6 @@ This runs:
 - Mypy type checking
 - Pytest
 
-### Run mock CLI examples
-
-```bash
-./scripts/mock-cli.sh
-```
-
-The current CLI implementation uses mock data for demonstration and development.
-
----
 
 ## Building Python distributions (optional)
 

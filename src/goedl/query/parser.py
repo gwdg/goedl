@@ -88,8 +88,7 @@ class Parser:
             )
         raise self._error(
             token,
-            f"Expected a comparison operator after key {key.parts[-1]!r}, "
-            f"got {self._describe(token)}.",
+            f"Expected a comparison operator after key {key.parts[-1]!r}, got {self._describe(token)}.",
         )
 
     def _membership(self) -> Expr:

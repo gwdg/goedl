@@ -5,7 +5,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from goedl import common, config, opensearch
+from goedl.common import print_progress
+from goedl.config import config
+from goedl.opensearch import ingest_opensearch
 
 
 def calculate_sha256(path: Path) -> str:
@@ -49,15 +51,16 @@ def _report(reason: str, files: list[Path]) -> None:
 def ingest_files(folder_path: Path) -> None:
     files = collect_valid_files(folder_path)
     total_files = len(files)
-    config.config.data_lake.mkdir(parents=True, exist_ok=True)
+    config.data_lake.mkdir(parents=True, exist_ok=True)
+    print_progress(0, total_files, "Files Ingested")
     for i, (target_file, metadata) in enumerate(files, start=1):
         checksum = calculate_sha256(target_file)
-        shutil.copy2(target_file, config.config.data_lake / checksum)
+        shutil.copy2(target_file, config.data_lake / checksum)
         document = {
             "filename": target_file.name,
             "checksum": checksum,
             "last_modified": datetime.fromtimestamp(target_file.stat().st_mtime).strftime("%Y-%m-%d"),
             "metadata": metadata,
         }
-        opensearch.ingest_opensearch(document, checksum + target_file.name)
-        common.print_progress(i, total_files, "Files Ingested")
+        ingest_opensearch(document, checksum + target_file.name)
+        print_progress(i, total_files, "Files Ingested")

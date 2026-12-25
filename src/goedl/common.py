@@ -1,4 +1,5 @@
 from goedl import opensearch
+from goedl.opensearch import Hit
 
 from .query import QueryError, compile_query
 
@@ -9,7 +10,7 @@ def print_progress(current: int, total: int, message: str) -> None:
         print()
 
 
-def perform_opensearch_query(query_string: str) -> list[tuple[str, str]]:
+def perform_opensearch_query(query_string: str) -> list[Hit]:
     try:
         opensearch_query = compile_query(query_string)
     except QueryError as e:

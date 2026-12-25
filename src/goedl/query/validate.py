@@ -20,9 +20,7 @@ def validate(expr: Expr) -> None:
         case Membership(_, _, key):
             _check_key(key)
             if key.parts[0] in RESERVED_FIELDS:
-                raise QueryError(
-                    f"{key.parts[0]} is not an array field, so IN cannot be used with it."
-                )
+                raise QueryError(f"{key.parts[0]} is not an array field, so IN cannot be used with it.")
         case _:
             raise TypeError(f"Unknown node {expr!r}")
 
@@ -42,9 +40,7 @@ def _check_reserved_value(field: str, value: Any) -> None:
         try:
             datetime.fromisoformat(value)
         except ValueError:
-            raise QueryError(
-                f'last_modified expects an ISO date like "2026-11-24", got "{value}".'
-            ) from None
+            raise QueryError(f'last_modified expects an ISO date like "2026-11-24", got "{value}".') from None
 
 
 def _describe(value: Any) -> str:

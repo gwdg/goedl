@@ -1,12 +1,12 @@
 from itertools import islice
 
-from goedl import common
+from goedl.common import perform_opensearch_query
+from goedl.opensearch import Hit
 
 
 def list_files(query_string: str, size: int | None = None) -> None:
-    filename_checksum_pairs = common.perform_opensearch_query(query_string)
-    for _, filename in islice(filename_checksum_pairs, size):
-        print(filename)
-    if size is not None:
-        total = len(filename_checksum_pairs)
-        print(f"{len(filename_checksum_pairs)}/{total} Files Listed")
+    hits: list[Hit] = perform_opensearch_query(query_string)
+    for h in islice(hits, size):
+        print(h.filename)
+    limit = len(hits) if size is None else min(size, len(hits))
+    print(f"{limit}/{len(hits)} Files Listed")
