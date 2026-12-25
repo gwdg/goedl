@@ -6,10 +6,10 @@ from .parser import parse
 from .translate import translate
 from .validate import validate
 
-__all__ = ["QueryError", "compile_query"]
+__all__ = ["QueryError", "compile_"]
 
 
-def compile_query(text: str) -> dict[str, Any]:
+def compile_(text: str) -> dict[str, Any]:
     tree = parse(tokenize(text))
     validate(tree)
     return translate(tree)

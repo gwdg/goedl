@@ -5,7 +5,7 @@ from opensearchpy import OpenSearch, helpers
 from goedl import config
 
 client = OpenSearch(
-    hosts=[config.config.opensearch_url],
+    hosts=[config.settings.opensearch_url],
 )
 
 
@@ -15,7 +15,11 @@ class Hit(NamedTuple):
     filename: str
 
 
-def ingest_opensearch(json_object: dict[str, Any], doc_id: str) -> str:
+def is_available() -> bool:
+    return bool(client.ping())
+
+
+def ingest(json_object: dict[str, Any], doc_id: str) -> str:
     response = client.index(
         index="goedl",
         id=doc_id,
@@ -25,7 +29,7 @@ def ingest_opensearch(json_object: dict[str, Any], doc_id: str) -> str:
     return cast(str, response["_id"])
 
 
-def search_opensearch(query: dict[str, Any]) -> list[Hit]:
+def search(query: dict[str, Any]) -> list[Hit]:
     body = {
         "query": query,
         "sort": [{"filename": "asc"}, {"checksum": "asc"}],
@@ -35,7 +39,7 @@ def search_opensearch(query: dict[str, Any]) -> list[Hit]:
     return [Hit(hit["_id"], hit["_source"]["checksum"], hit["_source"]["filename"]) for hit in hits]
 
 
-def delete_opensearch(doc_ids: list[str]) -> None:
+def delete(doc_ids: list[str]) -> None:
     actions = ({"_op_type": "delete", "_index": "goedl", "_id": doc_id} for doc_id in doc_ids)
     helpers.bulk(client, actions, refresh=True, raise_on_error=False)
 
