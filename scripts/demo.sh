@@ -36,7 +36,7 @@ printf "\n\$ uv run goedl list '%s'\n" "$QUERY"
 uv run goedl list "$QUERY"
 
 QUERY="suite=$SUITE AND genre=horror"
-printf "\nExpected query error (intentional):\n"
+printf '\nExpected query error (intentional):\n'
 printf "\$ uv run goedl list '%s'\n" "$QUERY"
 STATUS=0
 uv run goedl list "$QUERY" || STATUS=$?
@@ -45,6 +45,20 @@ printf '(Expected failure, exit code %s)\n' "$STATUS"
 QUERY="suite=\"$SUITE\""
 printf "\n\$ uv run goedl stage '%s' -t %s\n" "$QUERY" "$OUTPUT"
 uv run goedl stage "$QUERY" -t "$OUTPUT"
+
+QUERY="suite=\"$SUITE\" AND filename=\"a.txt\""
+printf "\n\$ uv run goedl delete '%s' -y\n" "$QUERY"
+uv run goedl delete "$QUERY" -y
+
+QUERY="suite=\"$SUITE\""
+printf "\n\$ uv run goedl list '%s'\n" "$QUERY"
+uv run goedl list "$QUERY"
+
+printf "\n\$ uv run goedl delete '%s' -y\n" "$QUERY"
+uv run goedl delete "$QUERY" -y
+
+printf "\n\$ uv run goedl list '%s'\n" "$QUERY"
+uv run goedl list "$QUERY"
 
 echo
 echo "Demo completed."
