@@ -9,4 +9,9 @@ docker compose up -d
 until curl -fs http://localhost:9200/_cluster/health >/dev/null; do
     sleep 2
 done
+curl -fsS -X PUT \
+    http://localhost:9200/_index_template/goedl \
+    -H 'Content-Type: application/json' \
+    --data-binary @goedl-index-template.json
+echo
 curl -s http://localhost:9200

@@ -62,15 +62,6 @@ This runs:
 - Mypy type checking
 - Pytest
 
-### Run mock CLI examples
-
-```bash
-./scripts/mock-cli.sh
-```
-
-The current CLI implementation uses mock data for demonstration and development.
-
----
 
 ## Building Python distributions (optional)
 
@@ -101,3 +92,9 @@ sudo usermod -aG docker "$USER"
 ```
 
 Then log out and back in (a new terminal is not enough), or run `newgrp docker` for the current shell.
+
+## Running the demo
+
+```bash
+./scripts/demo.sh
+```

@@ -36,4 +36,4 @@ def load_config(path: Path | None = None) -> Config:
         raise RuntimeError(f"Missing key in {path}: {e.args[0]}") from None
 
 
-config = load_config()
+settings = load_config()

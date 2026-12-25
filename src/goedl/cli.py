@@ -3,7 +3,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from goedl import commands, ingest
+from goedl import catalog
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -14,20 +14,19 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command")
     parser_ingest = subparsers.add_parser("ingest", help="Ingest a path into the data lake")
     parser_ingest.add_argument("-p", "--path", type=Path, default=Path("."), help="Path to ingest")
-    parser_ingest.set_defaults(func=lambda args: ingest.ingest_files(args.path))
+    parser_ingest.set_defaults(func=lambda args: catalog.ingest(args.path))
     parser_list = subparsers.add_parser("list", help="List files matching a query")
     parser_list.add_argument("query", type=str, help="Query in the GOEDL query language")
-    parser_list.add_argument("-s", "--size", type=int, default=100, help="Maximum number of results to return")
-    parser_list.add_argument("-a", "--all", action="store_true", help="Return all results")
-    parser_list.set_defaults(func=lambda args: commands.list_files(args.query, args.size, args.all))
+    parser_list.add_argument("-s", "--size", type=int, default=None, help="Maximum number of results to return")
+    parser_list.set_defaults(func=lambda args: catalog.list_(args.query, args.size))
     parser_stage = subparsers.add_parser("stage", help="Stage files matching a query")
     parser_stage.add_argument("query", type=str, help="Query in the GOEDL query language")
-    parser_stage.add_argument("-t", "--target", type=str, default=".", help="Path to stage the files into")
-    parser_stage.set_defaults(func=lambda args: commands.stage(args.query, args.target))
+    parser_stage.add_argument("-p", "--path", type=Path, default=Path("."), help="Path to stage the files into")
+    parser_stage.set_defaults(func=lambda args: catalog.stage(args.query, args.path))
     parser_delete = subparsers.add_parser("delete", help="Delete files matching a query")
     parser_delete.add_argument("query", type=str, help="Query in the GOEDL query language")
     parser_delete.add_argument("-y", "--yes", action="store_true", help="Do not ask for confirmation")
-    parser_delete.set_defaults(func=lambda args: commands.delete(args.query, args.yes))
+    parser_delete.set_defaults(func=lambda args: catalog.delete(args.query, args.yes))
     return parser
 
 

@@ -65,10 +65,10 @@ threads = 4
 ```
 
 ### 5. Commands
-- `goedl ingest [<path>]`
-- `goedl list '<query>' [--size <n>] [--all]`
-- `goedl stage '<query>' [--target <path>]`
-- `goedl delete '<query> [--yes]'`
+- `goedl ingest -p, --path <path>`
+- `goedl list '<query>' [-s, --size <n>] [--all]`
+- `goedl stage '<query>' [-p, --path <path>]`
+- `goedl delete '<query> [-y, --yes]'`
 
 ### 6. Query Language
 
@@ -142,10 +142,54 @@ goedl list '(keyname=horror OR keyname=thriller) AND keyname2>=2000' --size 10
 goedl list 'metadata.genre=horror'
 
 # Stage matching files
-goedl stage 'keyname=horror' --target /path
+goedl stage 'keyname=horror' --path /path
 
 # Delete matching entries
 goedl delete 'keyname=comedy'
+```
+
+#### 6.6 Formal Grammar
+
+##### 6.6.1 Syntactic Grammar (for parser)
+
+```ebnf
+query        → expression EOF ;
+
+expression   → or ;
+or           → and ( "OR" and )* ;
+and          → not ( "AND" not )* ;
+not          → "NOT" not
+             | predicate ;
+
+predicate    → "(" expression ")"
+             | comparison
+             | membership ;
+
+comparison   → key ( EQUALITY ( equatable | array )
+                   | ORDERING orderable ) ;
+membership   → ( scalar | array ) "NOT"? "IN" key ;
+
+equatable    → STRING | NUMBER | "true" | "false" | "null" ;
+orderable    → STRING | NUMBER ;
+scalar       → STRING | NUMBER | "true" | "false" ;
+array        → "[" scalar ( "," scalar )* "]" ;
+```
+
+##### 6.6.2 Lexical Grammar (for lexer)
+
+```ebnf
+EQUALITY     → "=" | "!=" ;
+ORDERING     → ">" | ">=" | "<" | "<=" ;
+
+IDENTIFIER   → ALPHA ( ALPHA | DIGIT | "-" )* ;
+NUMBER       → "-"? DIGIT+ ( "." DIGIT+ )? ;
+STRING       → '"' ( CHAR | ESCAPE )* '"' ;
+
+ESCAPE       → "\" ( '"' | "\" ) ;
+CHAR         → any character except '"' and "\" ;
+
+ALPHA        → "a" ... "z" | "A" ... "Z" | "_" ;
+DIGIT        → "0" ... "9" ;
 ```
 
 ### 7. Ingestion Sequence
