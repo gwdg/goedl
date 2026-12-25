@@ -43,8 +43,8 @@ uv run goedl list "$QUERY" || STATUS=$?
 printf '(Expected failure, exit code %s)\n' "$STATUS"
 
 QUERY="suite=\"$SUITE\""
-printf "\n\$ uv run goedl stage '%s' -t %s\n" "$QUERY" "$OUTPUT"
-uv run goedl stage "$QUERY" -t "$OUTPUT"
+printf "\n\$ uv run goedl stage '%s' -p %s\n" "$QUERY" "$OUTPUT"
+uv run goedl stage "$QUERY" -p "$OUTPUT"
 
 QUERY="suite=\"$SUITE\" AND filename=\"a.txt\""
 printf "\n\$ uv run goedl delete '%s' -y\n" "$QUERY"

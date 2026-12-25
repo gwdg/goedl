@@ -48,11 +48,11 @@ def _report(reason: str, files: list[Path]) -> None:
         print("...and more")
 
 
-def _collect_valid_ingest_files(folder_path: Path) -> list[tuple[Path, dict[str, Any]]]:
+def _collect_valid_ingest_files(path: Path) -> list[tuple[Path, dict[str, Any]]]:
     valid: list[tuple[Path, dict[str, Any]]] = []
     missing_target: list[Path] = []
     invalid_metadata: list[Path] = []
-    for file_goedl in folder_path.rglob("*.goedl"):
+    for file_goedl in path.rglob("*.goedl"):
         if not file_goedl.is_file():
             continue
         target_file = file_goedl.with_suffix("")
@@ -74,9 +74,9 @@ def _collect_valid_ingest_files(folder_path: Path) -> list[tuple[Path, dict[str,
     return valid
 
 
-def ingest(folder_path: Path) -> None:
+def ingest(path: Path) -> None:
     _ensure_opensearch_available()
-    files = _collect_valid_ingest_files(folder_path)
+    files = _collect_valid_ingest_files(path)
     total_files = len(files)
     config.settings.data_lake.mkdir(parents=True, exist_ok=True)
     _print_progress(0, total_files, "Files Ingested")
@@ -122,20 +122,20 @@ def _collect_valid_stage_hits(hits: list[Hit]) -> list[Hit]:
     return valid
 
 
-def stage(query_string: str, target_path: Path) -> None:
+def stage(query_string: str, path: Path) -> None:
     _ensure_opensearch_available()
     hits: list[Hit] = _perform_opensearch_query(query_string)
     if not hits:
         print("No files matched.")
         return
     valid_hits = _collect_valid_stage_hits(hits)
-    target_path.mkdir(parents=True, exist_ok=True)
+    path.mkdir(parents=True, exist_ok=True)
     total_files = len(valid_hits)
     _print_progress(0, total_files, "Files Staged")
     for i, h in enumerate(valid_hits, start=1):
-        temp = target_path / f".{h.filename}.part"
+        temp = path / f".{h.filename}.part"
         shutil.copy2(config.settings.data_lake / h.checksum, temp)
-        temp.replace(target_path / h.filename)
+        temp.replace(path / h.filename)
         _print_progress(i, total_files, "Files Staged")
 
 

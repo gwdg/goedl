@@ -65,10 +65,10 @@ threads = 4
 ```
 
 ### 5. Commands
-- `goedl ingest [<path>]`
-- `goedl list '<query>' [--size <n>] [--all]`
-- `goedl stage '<query>' [--target <path>]`
-- `goedl delete '<query> [--yes]'`
+- `goedl ingest -p, --path <path>`
+- `goedl list '<query>' [-s, --size <n>] [--all]`
+- `goedl stage '<query>' [-p, --path <path>]`
+- `goedl delete '<query> [-y, --yes]'`
 
 ### 6. Query Language
 
@@ -142,7 +142,7 @@ goedl list '(keyname=horror OR keyname=thriller) AND keyname2>=2000' --size 10
 goedl list 'metadata.genre=horror'
 
 # Stage matching files
-goedl stage 'keyname=horror' --target /path
+goedl stage 'keyname=horror' --path /path
 
 # Delete matching entries
 goedl delete 'keyname=comedy'
