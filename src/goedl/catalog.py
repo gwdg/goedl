@@ -103,7 +103,7 @@ def list_(query_string: str, size: int | None = None) -> None:
     for h in islice(hits, size):
         print(h.filename)
     limit = len(hits) if size is None else min(size, len(hits))
-    print(f"{limit}/{len(hits)} Files Listed")
+    print(f"[{limit}/{len(hits)}] Files Listed")
 
 
 def _collect_valid_stage_hits(hits: list[Hit]) -> list[Hit]:
