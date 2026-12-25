@@ -92,3 +92,9 @@ sudo usermod -aG docker "$USER"
 ```
 
 Then log out and back in (a new terminal is not enough), or run `newgrp docker` for the current shell.
+
+## Running the demo
+
+```bash
+./scripts/demo.sh
+```
