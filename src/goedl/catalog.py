@@ -160,6 +160,7 @@ def delete(query_string: str, yes: bool = False) -> None:
             print("Aborted.")
             return
     opensearch.delete([h.doc_id for h in hits])
+    print(f"[{len(hits)}/{len(hits)}] Records Deleted")
     _print_progress(0, total_checksums, "Files Deleted")
     for i, v in enumerate(valid_checksums, start=1):
         (config.settings.data_lake / v).unlink(missing_ok=True)
